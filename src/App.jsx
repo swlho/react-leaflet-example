@@ -16,6 +16,14 @@ function App() {
     part.coordinates.map(([lon, lat]) => [lat, lon])
   )
 
+  const colors = {
+    "foot" : "green",
+    "bus" : "red",
+    "train" : "blue",
+    "tram" : "yellow",
+    "boat" : "black",
+  }
+
   return (
     <div id="map">
       <MapContainer
@@ -31,7 +39,13 @@ function App() {
 
         {/* Draw each leg of the journey */}
         {polylines.map((coords, i) => (
-          <Polyline key={i} positions={coords} color={i % 2 === 0 ? "blue" : "red"} />
+          <Polyline 
+            key={i} 
+            positions={coords} 
+            color={colors[routeParts[i].mode] || "gray"} 
+            weight={4}
+            opacity={0.8}
+          />
         ))}
 
         {/* Start and End markers */}
